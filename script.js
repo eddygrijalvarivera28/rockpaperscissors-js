@@ -10,7 +10,7 @@ playGame()
 // crear funcion get bot choice
 function getBotChoice(){
     // 	crear un numero random
-    let randomNumber = Math.floor(Math.random * 100)
+    let randomNumber = Math.floor(Math.random() * 100)
     // 	tres casos, menor que 0.33 menor que 0.66 menor que 0.99
     if (randomNumber <= 33) {
         return "rock"
@@ -75,8 +75,10 @@ function playRound(playerDecision,botDecision){
 // 	5  * funcion ronda
 function playGame(){
     console.log("Welcome to the game!!!")
-    for (i=0;i<5;i++){
-        playRound()
+    for (let i=0; i<5; i++){
+        let playerChoice = getPlayerChoice()
+        let botChoice = getBotChoice()
+        playRound(playerChoice,botChoice)
     }
     if (playerScore > botScore){
         console.log("Yoooooou win the game!!!!!")
