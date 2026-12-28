@@ -41,7 +41,7 @@ function playRound(playerDecision,botDecision){
             return
         }
         else{
-            playerDecision++
+            playerScore++
             console.log("You win! Point for you")
             return
         }
@@ -53,7 +53,7 @@ function playRound(playerDecision,botDecision){
             return
         }
         else{
-            playerDecision++
+            playerScore++
             console.log("You win! Point for you")
             return
         }
@@ -65,7 +65,7 @@ function playRound(playerDecision,botDecision){
             return
         }
         else{
-            playerDecision++
+            playerScore++
             console.log("You win! Point for you")
             return
         }
@@ -88,5 +88,7 @@ function playGame(){
     else{
         console.log("It's a draw!!!!!")
     }
+    console.log("Your score: " + playerScore)
+    console.log("Bot score: " + botScore)
     return
 }
