@@ -2,12 +2,7 @@
 // inicializar constantes puntuaciones
 let playerScore = 0;
 let botScore = 0;
-
 // query the buttons and event listener
-const rockButton = document.querySelector("#rock-btn")
-const paperButton = document.querySelector("#paper-btn")
-const scissorsButton = document.querySelector("#scissors-btn")
-
 const buttons = document.querySelectorAll("button")
 
 buttons.forEach(btn => {
@@ -16,6 +11,7 @@ buttons.forEach(btn => {
 
 // write to div
 const textBox = document.querySelector("div")
+
 textBox.addEventListener('game',(e) => {
     let para = document.createElement('p')
     para.textContent = e.detail.message
@@ -23,6 +19,9 @@ textBox.addEventListener('game',(e) => {
     return
 })
 
+// clear log
+const clearBtn = document.querySelector("#clearBtn")
+clearBtn.addEventListener('click',() => textBox.replaceChildren())
 // juego
 playGame()
 
@@ -40,10 +39,10 @@ function getBotChoice(){
         return "paper"
     } else
         {return "scissors"}
-}
-// crear funcion get player choice
-function getPlayerChoice(){
-    // 	promptear al jugador
+    }
+    // crear funcion get player choice
+    function getPlayerChoice(){
+        // 	promptear al jugador
     let choice = prompt("Rock, paper or scissors?").trim().toLowerCase()
     return choice
 }
@@ -55,7 +54,7 @@ function playRound(playerDecision,botDecision){
         textBox.dispatchEvent(draw)
         return
     }
-
+    
     if (playerDecision === "rock"){
         if (botDecision === "paper"){
             botScore++
@@ -97,9 +96,9 @@ function playRound(playerDecision,botDecision){
 // 	5  * funcion ronda
 function playGame(){
     textBox.textContent += ("Welcome to the game!!!\n")
-   
 }
 
+// events
 let playerWin = new CustomEvent('game',{
     detail: {
     message: "You win!\n"
