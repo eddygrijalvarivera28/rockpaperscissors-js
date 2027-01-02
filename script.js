@@ -3,7 +3,7 @@
 let playerScore = 0;
 let botScore = 0;
 
-// query the buttons
+// query the buttons and event listener
 const rockButton = document.querySelector("#rock-btn")
 const paperButton = document.querySelector("#paper-btn")
 const scissorsButton = document.querySelector("#scissors-btn")
@@ -14,7 +14,11 @@ buttons.forEach(btn => {
     btn.addEventListener("click",() => playRound(btn.textContent.trim().toLowerCase(),getBotChoice()))
 });
 
-
+// write to div
+const textBox = document.querySelector("div")
+textBox.addEventListener('game',(e) => {
+    textBox.textContent += e.detail.message
+})
 
 // juego
 playGame()
@@ -45,43 +49,43 @@ function getPlayerChoice(){
 function playRound(playerDecision,botDecision){
     // 	comparar
     if (playerDecision === botDecision){
-        console.log("it's a draw")
+        textBox.dispatchEvent(draw)
         return
     }
 
     if (playerDecision === "rock"){
         if (botDecision === "paper"){
             botScore++
-            console.log("You lose! Point for bot")
+            textBox.dispatchEvent(botWin)
             return
         }
         else{
             playerScore++
-            console.log("You win! Point for you")
+            textBox.dispatchEvent(playerWin)
             return
         }
     }
     if (playerDecision === "paper"){
         if (botDecision === "scissors"){
             botScore++
-            console.log("You lose! Point for bot")
+            textBox.dispatchEvent(botWin)
             return
         }
         else{
             playerScore++
-            console.log("You win! Point for you")
+            textBox.dispatchEvent(playerWin)
             return
         }
     }
     if (playerDecision === "scissors"){
         if (botDecision === "rock"){
             botScore++
-            console.log("You lose! Point for bot")
+            textBox.dispatchEvent(botWin)
             return
         }
         else{
             playerScore++
-            console.log("You win! Point for you")
+            textBox.dispatchEvent(playerWin)
             return
         }
     }
@@ -89,6 +93,23 @@ function playRound(playerDecision,botDecision){
 // funcion juego
 // 	5  * funcion ronda
 function playGame(){
-    console.log("Welcome to the game!!!")
+    textBox.textContent += ("Welcome to the game!!!\n")
    
 }
+
+let playerWin = new CustomEvent('game',{
+    detail: {
+    message: "You win!\n"
+    },
+})
+let botWin = new CustomEvent('game',{
+    detail: {
+    message: "You lose, the bot has beat you!\n"
+    },
+    
+})
+let draw = new CustomEvent('game',{
+    detail: {
+    message: "It's a draw\n"
+    },
+})
