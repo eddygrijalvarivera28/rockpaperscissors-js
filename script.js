@@ -17,7 +17,10 @@ buttons.forEach(btn => {
 // write to div
 const textBox = document.querySelector("div")
 textBox.addEventListener('game',(e) => {
-    textBox.textContent += e.detail.message
+    let para = document.createElement('p')
+    para.textContent = e.detail.message
+    textBox.appendChild(para)
+    return
 })
 
 // juego
