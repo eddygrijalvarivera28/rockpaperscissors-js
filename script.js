@@ -2,15 +2,22 @@
 // inicializar constantes puntuaciones
 let playerScore = 0;
 let botScore = 0;
+
+const playerCount = document.querySelector('#playerScore')
+const botCount = document.querySelector('#botScore')
+
 // query the buttons and event listener
 const buttons = document.querySelectorAll("button")
 
 buttons.forEach(btn => {
-    btn.addEventListener("click",() => playRound(btn.textContent.trim().toLowerCase(),getBotChoice()))
+    btn.addEventListener("click",() => {
+        if (!check()){playRound(btn.textContent.trim().toLowerCase(),getBotChoice())}
+        return
+    })
 });
 
 // write to div
-const textBox = document.querySelector("div")
+const textBox = document.querySelector("#textBox")
 
 textBox.addEventListener('game',(e) => {
     let para = document.createElement('p')
@@ -21,10 +28,16 @@ textBox.addEventListener('game',(e) => {
 
 // clear log
 const clearBtn = document.querySelector("#clearBtn")
-clearBtn.addEventListener('click',() => textBox.replaceChildren())
+clearBtn.addEventListener('click',() => {
+    textBox.replaceChildren();
+    [playerScore, botScore] = [0,0]
+    playerCount.textContent = "Player score: "
+    botCount.textContent = "Bot score: "
+    return
+})
 // juego
-playGame()
 
+playGame()
 
 
 
@@ -57,36 +70,36 @@ function playRound(playerDecision,botDecision){
     
     if (playerDecision === "rock"){
         if (botDecision === "paper"){
-            botScore++
+            botCount.textContent = `Bot score:${++botScore}`
             textBox.dispatchEvent(botWin)
             return
         }
         else{
-            playerScore++
+            playerCount.textContent = `Player Score: ${++playerScore}`
             textBox.dispatchEvent(playerWin)
             return
         }
     }
     if (playerDecision === "paper"){
         if (botDecision === "scissors"){
-            botScore++
+            botCount.textContent = `Bot score:${++botScore}`
             textBox.dispatchEvent(botWin)
             return
         }
         else{
-            playerScore++
+            playerCount.textContent = `Player Score: ${++playerScore}`
             textBox.dispatchEvent(playerWin)
             return
         }
     }
     if (playerDecision === "scissors"){
         if (botDecision === "rock"){
-            botScore++
+            botCount.textContent = `Bot score:${++botScore}`
             textBox.dispatchEvent(botWin)
             return
         }
         else{
-            playerScore++
+            playerCount.textContent = `Player Score: ${++playerScore}`
             textBox.dispatchEvent(playerWin)
             return
         }
@@ -115,3 +128,21 @@ let draw = new CustomEvent('game',{
     message: "It's a draw\n"
     },
 })
+
+function check(){
+    if (playerScore >= 5){
+        textBox.replaceChildren()
+        let temp = document.createElement("p")
+        temp.textContent = "You win!"
+        textBox.appendChild(temp)
+        return true
+    }
+    if (botScore >= 5){
+        textBox.replaceChildren()
+        let temp = document.createElement("p")
+        temp.textContent = "GAME OVER"
+        textBox.appendChild(temp)
+        return true
+    }
+    return false
+}
