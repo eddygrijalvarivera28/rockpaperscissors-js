@@ -1,6 +1,21 @@
+// @ts-nocheck
 // inicializar constantes puntuaciones
 let playerScore = 0;
 let botScore = 0;
+
+// query the buttons
+const rockButton = document.querySelector("#rock-btn")
+const paperButton = document.querySelector("#paper-btn")
+const scissorsButton = document.querySelector("#scissors-btn")
+
+const buttons = document.querySelectorAll("button")
+
+buttons.forEach(btn => {
+    btn.addEventListener("click",() => playRound(btn.textContent.trim().toLowerCase(),getBotChoice()))
+});
+
+
+
 // juego
 playGame()
 
@@ -75,20 +90,5 @@ function playRound(playerDecision,botDecision){
 // 	5  * funcion ronda
 function playGame(){
     console.log("Welcome to the game!!!")
-    for (let i=0; i<5; i++){
-        let playerChoice = getPlayerChoice()
-        let botChoice = getBotChoice()
-        playRound(playerChoice,botChoice)
-    }
-    if (playerScore > botScore){
-        console.log("Yoooooou win the game!!!!!")
-    } else if (playerScore < botScore){
-        console.log("You loseeeeeeee!!!!")
-    }
-    else{
-        console.log("It's a draw!!!!!")
-    }
-    console.log("Your score: " + playerScore)
-    console.log("Bot score: " + botScore)
-    return
+   
 }
